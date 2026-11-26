@@ -12,6 +12,7 @@ import {
 import { dollSVG, thumbSVG } from "./ui/doll.js";
 import { BACKDROPS, SHOW_BACKDROP, backdropSVG } from "./ui/backdrops.js";
 import { sfx, playMusic, stopMusic, setMuted, setMusic, isMuted, isMusicOn } from "./ui/audio.js";
+import { icon } from "./ui/icons.js";
 import { load, save } from "./ui/storage.js";
 import { initAnalytics, track } from "./ui/analytics.js";
 
@@ -151,10 +152,10 @@ function showHelp() {
           <li>📱 <b>Bé Mây</b> để ý phụ kiện, son môi và món đồ đang hot.</li>
         </ul>
       </li>
-      <li><b>17 điểm = 1 ⭐, 22 = 2 ⭐, 26 = 3 ⭐.</b> Sao mới mở show tiếp theo và cho nhiều xu.</li>
-      <li><b>Dùng xu</b> mua đồ mới ngay trong tủ đồ, hoặc hỏi 💡 Stylist một gợi ý (15 xu).</li>
+      <li><b>17 điểm = 1 sao, 22 = 2 sao, 26 = 3 sao.</b> Sao mới mở show tiếp theo và cho nhiều xu.</li>
+      <li><b>Dùng xu</b> mua đồ mới ngay trong tủ đồ, hoặc hỏi Stylist một gợi ý (15 xu).</li>
     </ol>
-    <p class="muted">Mẹo: 1–2 màu nổi cùng màu trung tính (trắng, đen, xám, be, nâu) luôn an toàn. Đồ "lạc đề" bị trừ điểm nặng!</p>
+    <p class="muted">Mẹo: 1–2 màu nổi cùng màu trung tính (trắng, đen, xám, be, nâu) luôn an toàn. Đồ "lạc đề" bị trừ điểm nặng.</p>
     <div class="panel-buttons"><button class="btn primary" data-close>Đã hiểu</button></div>`);
 }
 
@@ -165,14 +166,14 @@ function showCareer() {
   mode = null;
   const stars = totalStars(progress);
   const rank = rankFor(stars);
-  $("career-rank").textContent = `${rank.name} · ${stars}/36 ⭐`;
+  $("career-rank").textContent = `${rank.name} · ${stars}/36 sao`;
   $("shows").innerHTML = SHOWS.map((show, i) => {
     const unlocked = isUnlocked(progress, i);
     const got = progress.stars[show.id] ?? 0;
     const best = progress.best[show.id];
     return `<li><button class="show-card${unlocked ? "" : " locked"}" data-show="${i}" style="--a:${show.stage[0]};--b:${show.stage[1]}" ${unlocked ? "" : 'aria-disabled="true"'}>
       <span class="show-num">${i + 1}</span>
-      <span class="show-icon" aria-hidden="true">${unlocked ? show.icon : "🔒"}</span>
+      <span class="show-icon" aria-hidden="true">${unlocked ? show.icon : icon("lock", 28)}</span>
       <span class="show-name">${show.name}</span>
       <span class="show-stars" aria-label="${got} sao">${starString(got)}</span>
       <span class="show-best">${unlocked ? (best !== undefined ? `Kỷ lục ${best}/30` : "Chưa diễn") : lockReason(progress, i)}</span>
@@ -192,7 +193,7 @@ function openBrief(index, { inStudio = false } = {}) {
   const needs = ["shoes", ...show.needs.filter((s) => s !== "shoes")].map((s) => `${slotById(s).icon} ${slotById(s).name}`).join(" · ");
   const trendText = played
     ? `Bé Mây đang mê <b>${trend.name}</b>.`
-    : `Bé Mây đang mê một món trong mục <b>${slotById(trend.slot).name}</b>… 👀`;
+    : `Bé Mây đang mê một món trong mục <b>${slotById(trend.slot).name}</b>…`;
   openPanel(`
     <div class="brief" style="--a:${show.stage[0]};--b:${show.stage[1]}">
       <p class="eyebrow">Show ${index + 1} · ${Math.floor(show.time / 60)}:${String(show.time % 60).padStart(2, "0")} phút thay đồ</p>
@@ -203,11 +204,11 @@ function openBrief(index, { inStudio = false } = {}) {
       <dt>Phong cách</dt><dd>${styles}</dd>
       <dt>Tránh</dt><dd>${avoid}</dd>
       <dt>Bảng màu</dt><dd class="dots">${colors}</dd>
-      <dt>Bắt buộc</dt><dd>👗 Áo + quần/váy hoặc đầm · ${needs}</dd>
+      <dt>Bắt buộc</dt><dd>Áo + quần/váy hoặc đầm · ${needs}</dd>
       <dt>Xu hướng</dt><dd>${trendText}</dd>
     </dl>
     <div class="panel-buttons">
-      ${inStudio ? '<button class="btn primary" data-close>Tiếp tục thay đồ</button>' : `<button class="btn primary" data-start="${index}">✨ Vào phòng thay đồ</button><button class="btn ghost" data-close>Để sau</button>`}
+      ${inStudio ? '<button class="btn primary" data-close>Tiếp tục thay đồ</button>' : `<button class="btn primary" data-start="${index}">Vào phòng thay đồ</button><button class="btn ghost" data-close>Để sau</button>`}
     </div>`);
 }
 
@@ -241,11 +242,11 @@ function enterStudio() {
   closeSearch();
   if (mode === "career") {
     const show = SHOWS[showIndex];
-    $("brief-btn").innerHTML = `<span aria-hidden="true">${show.icon}</span> ${show.name} <small>📋 Đề bài</small>`;
+    $("brief-btn").innerHTML = `<span aria-hidden="true">${show.icon}</span> ${show.name} <small>${icon("brief", 12)} Đề bài</small>`;
     $("brief-btn").disabled = false;
     $("stage-bg").innerHTML = backdropSVG(SHOW_BACKDROP[show.id], { snow: show.id === "winter" });
   } else {
-    $("brief-btn").innerHTML = '<span aria-hidden="true">🪞</span> Phòng thay đồ tự do';
+    $("brief-btn").innerHTML = `${icon("hanger")} Phòng thay đồ tự do`;
     $("brief-btn").disabled = true;
     $("stage-bg").innerHTML = backdropSVG(backdrop);
   }
@@ -294,19 +295,19 @@ function itemCard(item, index) {
   const hearts = "♥".repeat(rarity(item));
   return `<button class="item${on ? " on" : ""}${owned ? "" : " locked"}" data-item="${item.id}" aria-pressed="${on}" title="${item.name}">
     <span class="item-num">${index + 1}</span>
-    ${on ? '<span class="item-check" aria-label="Đang mặc">✓</span>' : ""}
+    ${on ? `<span class="item-check" aria-label="Đang mặc">${icon("check", 14)}</span>` : ""}
     <span class="item-pic">${thumbSVG(item.id, color, look)}</span>
     <span class="item-hearts r${rarity(item)}" aria-label="Độ hiếm ${rarity(item)}">${hearts}</span>
     <span class="item-name">${item.name}</span>
     <span class="item-tags" aria-hidden="true">${item.tags.map((t) => STYLES[t].icon).join("")}</span>
-    ${owned ? "" : `<span class="price">🔒 ${item.price} 🪙</span>`}
+    ${owned ? "" : `<span class="price">${icon("lock", 12)} ${item.price} xu</span>`}
   </button>`;
 }
 
 function renderSearch() {
   const q = fold(query.trim());
   const found = q ? ITEMS.filter((item) => fold(item.name).includes(q) || item.tags.some((t) => fold(STYLES[t].name).includes(q))) : [];
-  $("tab-title").innerHTML = q ? `🔍 ${found.length} kết quả` : "🔍 Gõ tên món đồ hoặc phong cách (vd: váy, dạ tiệc)";
+  $("tab-title").innerHTML = `${icon("search", 16)} ${q ? `${found.length} kết quả` : "Gõ tên món đồ hoặc phong cách (vd: váy, dạ tiệc)"}`;
   $("items").innerHTML = found.length
     ? found.map(itemCard).join("")
     : q ? '<p class="empty">Không tìm thấy món nào. Thử từ khác nhé!</p>' : "";
@@ -334,14 +335,14 @@ function renderSlotTab() {
 }
 
 function renderBodyTab() {
-  $("tab-title").innerHTML = "💄 Ngoại hình và trang điểm";
+  $("tab-title").innerHTML = "Ngoại hình và trang điểm";
   const row = (label, html) => `<div class="body-row"><span class="body-label">${label}</span><div class="body-options">${html}</div></div>`;
   $("items").innerHTML = [
     row("Màu da", SKIN_TONES.map((hex) => `<button class="swatch${look.skin === hex ? " on" : ""}" data-skin="${hex}" style="background:${hex}" aria-label="Màu da"></button>`).join("")),
     row("Màu tóc", HAIR_COLORS.map((h) => `<button class="swatch${look.hairColor === h.id ? " on" : ""}" data-hair="${h.id}" style="background:${h.hex}" aria-label="Màu tóc"></button>`).join("")),
     row("Màu mắt", EYE_COLORS.map((hex) => `<button class="swatch${look.eyes === hex ? " on" : ""}" data-eyes="${hex}" style="background:${hex}" aria-label="Màu mắt"></button>`).join("")),
     row("Son môi", LIPS.map((l) => `<button class="swatch lip${look.lips === l.id ? " on" : ""}" data-lips="${l.id}" style="background:${l.hex}" title="${l.name}" aria-label="Son ${l.name}"></button>`).join("")),
-    row("Má hồng", `<button class="btn small" data-blush>${look.blush ? "🌸 Đang bật" : "Tắt"}</button>`),
+    row("Má hồng", `<button class="btn small" data-blush>${look.blush ? "Đang bật" : "Tắt"}</button>`),
   ].join("");
   $("swatches").innerHTML = "";
 }
@@ -370,7 +371,7 @@ function offerBuy(item) {
       <div>
         <h2>${item.name}</h2>
         <p>${tags}</p>
-        <p class="price-big">🪙 ${item.price}</p>
+        <p class="price-big">${icon("coin", 20)} ${item.price} xu</p>
         ${enough ? "" : `<p class="muted">Bạn còn ${progress.coins} xu. Diễn thêm để kiếm xu nhé!</p>`}
       </div>
     </div>
@@ -391,7 +392,7 @@ function doBuy(itemId) {
   track("modelstar/buy");
   closePanel();
   updateHud();
-  toast(`Đã mua ${itemById(itemId).name}!`);
+  toast(`Đã mua ${itemById(itemId).name}`);
   setLook(equip(look, itemId));
 }
 
@@ -404,7 +405,7 @@ function askStylist() {
   }
   const move = bestMove(look, show, progress.owned);
   if (!move) {
-    toast("Stylist: Bộ này đã rất ổn với tủ đồ hiện tại rồi! 👌");
+    toast("Stylist: Bộ này đã rất ổn với tủ đồ hiện tại rồi");
     return;
   }
   progress = spend(progress, HINT_COST);
@@ -414,7 +415,7 @@ function askStylist() {
   if (move.slot === "lips") text = `đổi son sang ${LIPS.find((l) => l.id === move.id).name}`;
   else if (move.id === null) text = `bỏ ${itemById(look.items[move.slot].id).name}`;
   else text = `thử ${itemById(move.id).name}${move.color ? ` màu ${colorById(move.color).name.toLowerCase()}` : ""}`;
-  toast(`💡 Stylist: ${text}!`, 3200);
+  toast(`Stylist: ${text}`, 3200);
   tab = move.slot === "lips" ? "body" : move.slot;
   setLook(applyMove(look, move));
 }
@@ -447,7 +448,7 @@ function clearAll() {
   if (Object.keys(look.items).length <= 1) return;
   sfx.remove();
   setLook(createLook({ ...Object.fromEntries(BODY_KEYS.map((k) => [k, look[k]])), items: { hair: look.items.hair } }));
-  toast("Đã cởi hết đồ. Chọn áo + quần/váy hoặc một chiếc đầm nhé!");
+  toast("Đã cởi hết đồ. Chọn áo + quần/váy hoặc một chiếc đầm nhé");
 }
 
 function showOutfits() {
@@ -455,14 +456,14 @@ function showOutfits() {
     <div class="outfit">
       <div class="outfit-pic">${dollSVG(o.look)}</div>
       <b>${o.name}</b>
-      <div class="outfit-buttons"><button class="btn small primary" data-wear="${i}">Mặc</button><button class="btn small ghost" data-forget="${i}" aria-label="Xóa ${o.name}">🗑</button></div>
+      <div class="outfit-buttons"><button class="btn small primary" data-wear="${i}">Mặc</button><button class="btn small ghost" data-forget="${i}" aria-label="Xóa ${o.name}">${icon("trash", 16)}</button></div>
     </div>`).join("");
   openPanel(`
-    <h2>👗 Bộ đồ đã lưu</h2>
+    <h2>Bộ đồ đã lưu</h2>
     <p class="muted">Lưu tối đa ${MAX_OUTFITS} bộ để mặc lại bằng một chạm. Món chưa mua sẽ được bỏ qua.</p>
     <div class="outfits">${cards || '<p class="empty">Chưa có bộ nào.</p>'}</div>
     <div class="panel-buttons">
-      <button class="btn primary" data-save-outfit ${isCovered(look) ? "" : "disabled"}>💾 Lưu bộ đang mặc</button>
+      <button class="btn primary" data-save-outfit ${isCovered(look) ? "" : "disabled"}>Lưu bộ đang mặc</button>
       <button class="btn ghost" data-close>Đóng</button>
     </div>`);
 }
@@ -497,7 +498,7 @@ function forgetOutfit(index) {
 
 function showBackdrops() {
   openPanel(`
-    <h2>🖼️ Chọn nền</h2>
+    <h2>Chọn nền</h2>
     <div class="backdrops">${BACKDROPS.map((b) => `<button class="backdrop-card${b.id === backdrop ? " on" : ""}" data-backdrop="${b.id}">${backdropSVG(b.id)}<span>${b.icon} ${b.name}</span></button>`).join("")}</div>
     <div class="panel-buttons"><button class="btn ghost" data-close>Đóng</button></div>`);
 }
@@ -585,9 +586,9 @@ function timeUp() {
   if (!isCovered(next)) {
     if (!next.items.top) next = equip(next, "top-tee");
     if (!next.items.bottom) next = equip(next, "bottom-jeans");
-    toast("Hết giờ! Trợ lý mặc vội áo thun và quần jean cho bạn…", 3000);
+    toast("Hết giờ. Trợ lý mặc vội áo thun và quần jean cho bạn…", 3000);
   } else {
-    toast("Hết giờ! Lên sàn thôi!");
+    toast("Hết giờ, lên sàn thôi");
   }
   look = next;
   walkRunway();
@@ -657,7 +658,7 @@ function showResult() {
   updateHud();
   track(`modelstar/stars-${result.stars}`);
   const nowUnlocked = isUnlocked(progress, index + 1);
-  const titles = ["Chưa thuyết phục được giám khảo…", "Khá lắm!", "Tuyệt vời!", "Hoàn hảo! Siêu mẫu đây rồi!"];
+  const titles = ["Chưa thuyết phục được giám khảo…", "Khá lắm", "Tuyệt vời", "Hoàn hảo, siêu mẫu đây rồi"];
   const parts = [
     ["Phong cách", result.parts.style],
     ["Màu sắc", result.parts.color],
@@ -665,10 +666,10 @@ function showResult() {
     ["Phụ kiện", result.parts.detail],
   ].map(([name, v]) => `<div class="meter"><span>${name}</span><span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span></div>`).join("");
   const news = [
-    outcome.newBest ? "🏆 Kỷ lục mới cho show này!" : "",
-    outcome.rankUp ? `🎉 Thăng hạng: <b>${outcome.rankUp.name}</b>` : "",
-    !wasUnlocked && nowUnlocked ? `🔓 Mở khóa: <b>${SHOWS[index + 1].name}</b>` : "",
-    result.parts.trend ? "📱 Bé Mây thích món đồ hot của bạn!" : "",
+    outcome.newBest ? "Kỷ lục mới cho show này" : "",
+    outcome.rankUp ? `Thăng hạng: <b>${outcome.rankUp.name}</b>` : "",
+    !wasUnlocked && nowUnlocked ? `Mở khóa: <b>${SHOWS[index + 1].name}</b>` : "",
+    result.parts.trend ? "Bé Mây thích món đồ hot của bạn" : "",
   ].filter(Boolean).map((t) => `<li>${t}</li>`).join("");
   const tips = result.tips.length && result.stars < 3
     ? `<h3>Nhận xét của giám khảo</h3><ul class="tips">${result.tips.map((t) => `<li>${t}</li>`).join("")}</ul>` : "";
@@ -677,21 +678,21 @@ function showResult() {
       <p class="eyebrow">${show.icon} ${show.name}</p>
       <h2>${titles[result.stars]}</h2>
       <div class="result-stars" aria-label="${result.stars} sao">${[0, 1, 2].map((i) => `<span class="rs${i < result.stars ? " got" : ""}" style="--i:${i}">★</span>`).join("")}</div>
-      <p class="total"><b>${result.total}</b> / 30 điểm · <span class="coins-won">+${outcome.coins} 🪙</span></p>
+      <p class="total"><b>${result.total}</b> / 30 điểm · <span class="coins-won">+${outcome.coins} xu</span></p>
       <div class="meters">${parts}</div>
       ${news ? `<ul class="news">${news}</ul>` : ""}
       ${tips}
     </div>
     <div class="panel-buttons">
-      ${nowUnlocked && index + 1 < SHOWS.length ? `<button class="btn primary" data-brief="${index + 1}">▶ Show tiếp theo</button>` : ""}
-      <button class="btn${nowUnlocked ? "" : " primary"}" data-retry>🔁 Diễn lại</button>
-      <button class="btn" data-photo>📸 Lưu ảnh</button>
-      <button class="btn ghost" data-career>📋 Lịch diễn</button>
+      ${nowUnlocked && index + 1 < SHOWS.length ? `<button class="btn primary" data-brief="${index + 1}">Show tiếp theo</button>` : ""}
+      <button class="btn${nowUnlocked ? "" : " primary"}" data-retry>Diễn lại</button>
+      <button class="btn" data-photo>${icon("camera", 16)} Lưu ảnh</button>
+      <button class="btn ghost" data-career>Lịch diễn</button>
     </div>`, { onClose: showCareer });
   result.stars ? sfx.fanfare() : sfx.wrong();
   for (let i = 0; i < result.stars; i += 1) setTimeout(() => sfx.star(i), 500 + i * 350);
   if (index === SHOWS.length - 1 && result.stars >= 1 && outcome.newStars) {
-    setTimeout(() => toast("👑 Bạn đã chinh phục đêm Chung kết! Hãy thử săn đủ 36 ⭐ nhé!", 4200), 1600);
+    setTimeout(() => toast("Bạn đã chinh phục đêm Chung kết. Hãy thử săn đủ 36 sao nhé", 4200), 1600);
   }
 }
 
@@ -742,7 +743,7 @@ async function savePhoto(photoLook, caption, colors, scene = backdrop, snow = fa
     link.click();
     sfx.camera();
     track("modelstar/photo");
-    toast("📸 Đã lưu ảnh!");
+    toast("Đã lưu ảnh");
   } catch {
     toast("Không lưu được ảnh trên trình duyệt này.");
   }
@@ -753,7 +754,7 @@ async function savePhoto(photoLook, caption, colors, scene = backdrop, snow = fa
 function toggleSound() {
   setMuted(!isMuted());
   save("sound", !isMuted());
-  $("sound-btn").textContent = isMuted() ? "🔇" : "🔊";
+  $("sound-btn").innerHTML = icon(isMuted() ? "mute" : "volume");
 }
 
 function toggleMusic() {
@@ -798,7 +799,7 @@ function wire() {
     const index = Number(card.dataset.show);
     if (!isUnlocked(progress, index)) {
       sfx.wrong();
-      toast(`🔒 ${lockReason(progress, index)}`);
+      toast(lockReason(progress, index));
       return;
     }
     sfx.tap();
@@ -879,7 +880,7 @@ function onBodyOption(el) {
 
 setMuted(!load("sound", true));
 setMusic(load("music", true));
-$("sound-btn").textContent = isMuted() ? "🔇" : "🔊";
+$("sound-btn").innerHTML = icon(isMuted() ? "mute" : "volume");
 $("music-btn").classList.toggle("off", !isMusicOn());
 wire();
 updateHud();
