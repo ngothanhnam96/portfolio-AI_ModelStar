@@ -230,15 +230,20 @@ body[data-mode="free"] #timer { display: none; }
   position: relative; flex: 1; min-height: 380px; overflow: hidden; cursor: pointer;
   background: radial-gradient(ellipse at 50% 0%, var(--b, #5b2a6e) 0%, transparent 60%), linear-gradient(180deg, #1d1029, #0e0814);
 }
-.catwalk { position: absolute; left: 50%; bottom: 0; width: 80%; height: 70%; transform: translateX(-50%); background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.2)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
-.crowd { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: radial-gradient(circle at 10px 18px, #2a1838 9px, transparent 10px) 0 0 / 26px 30px, radial-gradient(circle at 23px 10px, #22142e 8px, transparent 9px) 0 0 / 34px 26px; opacity: 0.9; }
+.runway-bg { position: absolute; inset: 0; }
+.runway-bg svg { display: block; width: 100%; height: 100%; }
+.runway-bg .phone { animation: phone 2.4s steps(1) infinite; }
+@keyframes phone { 0%, 70% { opacity: 0.95; } 70.1%, 100% { opacity: 0.25; } }
+.lights { position: absolute; inset: 0; pointer-events: none; }
 .lights i { position: absolute; top: -10%; width: 26%; height: 120%; background: linear-gradient(180deg, rgba(255, 240, 200, 0.35), transparent 75%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); animation: beam 3.4s ease-in-out infinite alternate; transform-origin: top center; }
 .lights i:nth-child(1) { left: 6%; transform: rotate(-14deg); }
 .lights i:nth-child(2) { left: 37%; animation-delay: -1.2s; }
 .lights i:nth-child(3) { right: 6%; transform: rotate(14deg); animation-delay: -2s; }
 @keyframes beam { from { opacity: 0.4; } to { opacity: 0.9; } }
 .walker { position: absolute; left: 50%; bottom: 4%; height: 88%; aspect-ratio: 200 / 428; transform: translateX(-50%); }
-.walker svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5)); }
+.walker svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); -webkit-box-reflect: below -1% linear-gradient(transparent 72%, rgba(255, 255, 255, 0.22)); }
+/* A contact shadow and a pool of light under the model's feet. */
+.walker::before { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 120%; height: 7%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(rgba(0, 0, 0, 0.55), transparent 70%); }
 .walker.walking { animation: walk 3.6s cubic-bezier(0.3, 0.1, 0.4, 1) both; }
 .walker.walking svg { animation: step 0.45s ease-in-out 8 alternate; }
 @keyframes walk {

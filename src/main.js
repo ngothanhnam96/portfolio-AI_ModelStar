@@ -12,6 +12,7 @@ import {
 import { dollSVG, thumbSVG } from "./ui/doll.js";
 import { BACKDROPS, SHOW_BACKDROP, backdropSVG } from "./ui/backdrops.js";
 import { sfx, playMusic, stopMusic, setMuted, setMusic, isMuted, isMusicOn } from "./ui/audio.js";
+import { runwaySvg } from "./ui/runway.js";
 import { icon } from "./ui/icons.js";
 import { load, save } from "./ui/storage.js";
 import { initAnalytics, track } from "./ui/analytics.js";
@@ -614,6 +615,7 @@ async function walkRunway() {
   const runway = $("runway");
   runway.style.setProperty("--a", show.stage[0]);
   runway.style.setProperty("--b", show.stage[1]);
+  $("runway-bg").innerHTML = runwaySvg(showIndex * 7 + 3);
   $("walker").innerHTML = dollSVG(look);
   $("walker").classList.remove("walking");
   void $("walker").offsetWidth; // restart the animation
