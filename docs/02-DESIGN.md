@@ -118,3 +118,15 @@ one. A click skips ahead.
   backdrop and under the doll, so nothing in the SVG changed.
 - **Career road:** locked shows keep a hint of their stage colour (half desaturated, not grey),
   so the shows ahead look worth unlocking. They show a not-allowed cursor and no hover lift.
+
+### Second pass
+
+- **Runway (`src/ui/runway.js`):** the flat triangle and dot-grid audience are gone. One SVG now
+  draws the back wall with an LED screen in the show's colours, a glossy catwalk in perspective
+  with glowing pink edges, a centre line and a pool of light, and a four-row audience on both
+  sides (small and dim at the back, large and dark at the front) with a few phones that blink.
+  Nobody stands on the catwalk. The model gets a contact shadow and a faint reflection
+  (`-webkit-box-reflect`, so Chromium and Safari; other browsers just skip the reflection).
+- **Confetti (`src/ui/confetti.js`):** a result of two or three stars throws paper confetti up
+  from behind the stars, which tumbles down the card. CSS animated, and the reduced-motion rule
+  already shortens it to nothing.

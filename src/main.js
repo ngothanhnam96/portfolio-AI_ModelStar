@@ -12,6 +12,7 @@ import {
 import { dollSVG, thumbSVG } from "./ui/doll.js";
 import { BACKDROPS, SHOW_BACKDROP, backdropSVG } from "./ui/backdrops.js";
 import { sfx, playMusic, stopMusic, setMuted, setMusic, isMuted, isMusicOn } from "./ui/audio.js";
+import { confettiHtml } from "./ui/confetti.js";
 import { runwaySvg } from "./ui/runway.js";
 import { icon } from "./ui/icons.js";
 import { load, save } from "./ui/storage.js";
@@ -677,6 +678,7 @@ function showResult() {
     ? `<h3>Nhận xét của giám khảo</h3><ul class="tips">${result.tips.map((t) => `<li>${t}</li>`).join("")}</ul>` : "";
   openPanel(`
     <div class="result">
+      ${result.stars >= 2 ? confettiHtml(index * 5 + result.total | 0, result.stars === 3 ? 40 : 18) : ""}
       <p class="eyebrow">${show.icon} ${show.name}</p>
       <h2>${titles[result.stars]}</h2>
       <div class="result-stars" aria-label="${result.stars} sao">${[0, 1, 2].map((i) => `<span class="rs${i < result.stars ? " got" : ""}" style="--i:${i}">★</span>`).join("")}</div>

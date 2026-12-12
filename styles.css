@@ -287,7 +287,17 @@ body[data-mode="free"] #timer { display: none; }
 .buy-thumb svg { width: 100%; height: 100%; }
 .price-big { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 600; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
 .price-big svg { color: #c98d11; }
-.result { text-align: center; }
+.result { position: relative; text-align: center; }
+.result > :not(.confetti) { position: relative; z-index: 1; }
+/* Scraps burst up from behind the stars, then tumble down the card and are gone. */
+.confetti { position: absolute; inset: -24px -24px 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.confetti i { position: absolute; top: 120px; opacity: 0; animation: confetti 2.4s cubic-bezier(0.2, 0.7, 0.4, 1) both; }
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(calc(var(--dx) * 0.5), -70px) rotate(calc(var(--r) * 0.4)); opacity: 1; }
+  100% { transform: translate(var(--dx), 420px) rotate(var(--r)); opacity: 0; }
+}
 .result-stars { font-size: 52px; letter-spacing: 6px; line-height: 1; margin: 8px 0; }
 .rs { color: #e6dbe8; display: inline-block; }
 .rs.got { color: var(--gold); animation: star-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(0.5s + var(--i) * 0.35s); text-shadow: 0 2px 0 #c98d11; }
