@@ -110,3 +110,11 @@ better. The game sells it as a tip; the tests use it to prove every show can be 
 CSS animation: the model walks from the back of the catwalk (scale 0.42) to the front, with a step
 sway, spotlights and random camera flashes; then applause, and the judges' cards turn over one by
 one. A click skips ahead.
+
+## Visual polish pass
+
+- **Studio light:** a warm spotlight sits behind the model and the stage edges fall off into a
+  soft plum vignette, so the dressing room feels lit instead of flat. It is a CSS layer over the
+  backdrop and under the doll, so nothing in the SVG changed.
+- **Career road:** locked shows keep a hint of their stage colour (half desaturated, not grey),
+  so the shows ahead look worth unlocking. They show a not-allowed cursor and no hover lift.

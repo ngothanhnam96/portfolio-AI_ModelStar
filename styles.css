@@ -109,7 +109,9 @@ body[data-screen="runway"] #screen-runway { display: flex; }
   transition: transform 0.12s var(--ease);
 }
 .show-card:hover { transform: translateY(-2px); }
-.show-card.locked { filter: grayscale(0.85); opacity: 0.6; }
+/* A locked show keeps a hint of its stage colour, so the road ahead looks worth taking. */
+.show-card.locked { filter: grayscale(0.5) saturate(0.9); opacity: 0.82; cursor: not-allowed; }
+.show-card.locked:hover { transform: none; }
 .show-num { position: absolute; top: 8px; right: 12px; font-weight: 600; opacity: 0.25; font-size: 26px; font-variant-numeric: tabular-nums; }
 .show-icon { grid-row: span 3; font-size: 34px; align-self: center; }
 .show-name { font-weight: 600; padding-right: 28px; }
@@ -122,6 +124,13 @@ body[data-screen="runway"] #screen-runway { display: flex; }
 .screen-studio { height: calc(100dvh - var(--hud-h)); }
 .stage { position: relative; flex: 1 1 58%; min-width: 0; overflow: hidden; background: #fbe4ec; }
 .stage .scene-bg { z-index: 0; }
+/* A spotlight on the model and a soft dark edge, so the stage feels lit rather than flat. */
+.stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(34% 58% at 46% 58%, rgba(255, 246, 220, 0.75), rgba(255, 246, 220, 0) 72%),
+    radial-gradient(78% 68% at 46% 52%, rgba(0, 0, 0, 0) 48%, rgba(80, 20, 56, 0.34) 100%);
+}
 .stage::after { content: ""; position: absolute; z-index: 1; left: 50%; bottom: 14px; width: 260px; height: 26px; margin-left: -140px; border-radius: 50%; background: radial-gradient(rgba(90, 30, 60, 0.28), transparent 70%); }
 .stage-top { position: absolute; z-index: 3; top: 12px; left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
 .stage-top > * { pointer-events: auto; }
