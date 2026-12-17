@@ -1,4 +1,18 @@
-# ✨ Model Star — Sàn Diễn Mơ Ước
+<p align="center">
+  <img src="docs/banner.svg" alt="Model Star" width="100%">
+</p>
+
+<p align="center">
+  <b>A fashion styling and runway game: dress a model for themed shows and walk the catwalk.</b>
+</p>
+
+<p align="center">
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-3f9a2f?style=flat-square"> <img alt="tests" src="https://img.shields.io/badge/tests-57%20passing-3f9a2f?style=flat-square"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-f6c445?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/screens/title.png" alt="The styling room" width="88%">
+</p>
 
 An original fashion styling and runway game for the browser. Dress a tall anime model for 12 themed
 shows, walk the catwalk under the camera flashes, and win over three judges, from
@@ -6,6 +20,15 @@ shows, walk the catwalk under the camera flashes, and win over three judges, fro
 
 Zero dependencies, no build step, no image or sound files: the doll and all 59 items are drawn
 in SVG by code, and the music is synthesised with WebAudio.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screens/title.png" alt="Title screen"><br><b>Title screen</b><br><sub>Career mode, free dressing and how to play.</sub></td>
+    <td width="50%"><img src="docs/screens/play1.png" alt="The shows"><br><b>The shows</b><br><sub>Twelve themed shows to unlock one by one.</sub></td>
+  </tr>
+</table>
 
 ## How to play
 
